@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bir Zamanlar Sıradandı — Istakozun Değer Yolculuğu</title>
+  <meta name="description" content="Istakozun değersiz bir kıyı yiyeceğinden lüksün simgesine dönüşümünü anlatan etkileşimli bir hikâye.">
+  <!-- Fontlar internetten gelir; bağlantı yoksa CSS'teki yedek fontlar kullanılır -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,800;1,500&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Stiller: tüm görsel dil (renk, font, boşluk) bu dosyada. Her dönemin kendi paleti var. -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Giriş animasyonları yalnızca JavaScript çalışırsa devreye girer -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== ÜST GEZİNME VE İLERLEME ÇUBUĞU ===== -->
+  <!-- Sayfa kaydırıldıkça hangi dönemde olunduğunu gösteren zaman çizelgesi -->
+  <header class="site-header" id="siteHeader" data-era="acilis">
+    <a class="logo" href="#acilis">Bir Zamanlar Sıradandı</a>
+    <nav aria-label="Bölümler">
+      <ol class="timeline-nav" id="timelineNav">
+        <li class="tn-noyear"><a href="#acilis" data-section="acilis"><span class="tn-year">—</span><span class="tn-label">Başlangıç</span></a></li>
+        <li><a href="#bolluk" data-section="bolluk"><span class="tn-year">1600’ler</span><span class="tn-label">Bolluk</span></a></li>
+        <li><a href="#konserve" data-section="konserve"><span class="tn-year">1840–1900</span><span class="tn-label">Konserve</span></a></li>
+        <li><a href="#luks" data-section="luks"><span class="tn-year">1899–1919</span><span class="tn-label">Lüks</span></a></li>
+        <li><a href="#inis-cikis" data-section="inis-cikis"><span class="tn-year">1920–bugün</span><span class="tn-label">İniş çıkış</span></a></li>
+        <li><a href="#deger" data-section="deger"><span class="tn-year">Bugün</span><span class="tn-label">Değer</span></a></li>
+        <li class="tn-noyear"><a href="#kaynaklar" data-section="kaynaklar"><span class="tn-year">—</span><span class="tn-label">Kaynaklar</span></a></li>
+      </ol>
+    </nav>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  </header>
+
+  <main>
+
+    <!-- ===== 01 AÇILIŞ ===== -->
+    <section id="acilis" class="section section-hero" data-era="acilis" data-period="Başlangıç">
+      <!-- p5.js denizi (js/sketches.js). Yüklenemezse alttaki kabarcıklar görünür -->
+      <div class="sea-sketch" id="seaSketch" aria-hidden="true"></div>
+      <!-- Dekor: kabarcıklar (js/main.js ekliyor) ve dalgalar -->
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+      <div class="waves" aria-hidden="true"><div class="wave wave-1"></div><div class="wave wave-2"></div><div class="wave wave-3"></div></div>
+      <figure class="illus illus-hero">
+        <img src="img/istakoz-canli-pismis.webp" width="1330" height="917" alt="Yandan görünen iki ıstakoz: üstte pişince kızarmış turuncu ıstakoz, altta koyu yeşil canlı ıstakoz.">
+        <figcaption>Üstte pişmiş, altta canlı ıstakoz. Çizim: İkrime Sultan MACİT</figcaption>
+      </figure>
+      <div class="section-text">
+        <p class="eyebrow">Etkileşimli bir hikâye</p>
+        <h1>Bir Zamanlar Sıradandı</h1>
+        <p class="subtitle">Istakozun Değer Yolculuğu</p>
+        <p class="lead">Bugün lüks restoranların simgesi olan ıstakoz, 1600’lerde Kuzey Amerika kıyılarında o kadar boldu ki pek değer verilmiyordu. Bu sayfada, bir yiyeceğin değerinin nasıl ve neden değiştiğini dönem dönem izleyeceksiniz.</p>
+        <a class="btn" href="#bolluk">Hikâyeye başla ↓</a>
+        <aside class="info-box">
+          <h2 class="info-title">Kısaca ıstakoz</h2>
+          <p>Bu hikâyenin kahramanı Amerikan ıstakozu (<i>Homarus americanus</i>). Kuzey Amerika’nın Atlantik kıyılarında yaşar; anlatımız en çok Maine ve Massachusetts kıyılarına odaklanıyor.</p>
+        </aside>
+      </div>
+
+      <!-- 3D: ıstakozu tanı (js/lobster3d.js) -->
+      <div class="anatomy viz">
+        <p class="viz-kicker">Yakından bak</p>
+        <h3>Istakozu tanı</h3>
+        <div class="anatomy-stage">
+          <div class="lobster-view anatomy-view" id="anatomyView" tabindex="0" role="group" aria-label="Üç boyutlu ıstakoz. Sol ve sağ ok tuşlarıyla döndürülür; numaralar bölümleri açar."></div>
+          <div class="anatomy-info" id="anatomyInfo" aria-live="polite">
+            <h4>Bir bölüm seçin</h4>
+            <p>Numaralara dokunun ya da aşağıdaki adlardan birini seçin. Istakozu döndürmek için sağa sola sürükleyin.</p>
+          </div>
+        </div>
+        <div class="viz-controls" id="anatomyList"></div>
+        <p class="source">3D model ve renkli bölgeler temsilidir. Kaynak: Herrick (1911); UMaine Lobster Institute. Tomalley ve yumurtalık uyarısı: Centre for Food Safety, Hong Kong (2008).</p>
+      </div>
+    </section>
+
+    <!-- ===== 02 BOLLUK KIYISI ===== -->
+    <section id="bolluk" class="section" data-era="bolluk" data-period="1600’ler">
+      <p class="period">1600’ler – 1800’ler</p>
+      <h2>Bolluk Kıyısı</h2>
+      <div class="audio-player" data-audio="audio/02-bolluk.mp3"></div>
+      <div class="illus-top">
+        <figure class="illus illus-gravur">
+          <img src="img/kiyi-yasami.webp" width="1460" height="987" loading="lazy" alt="Siyah beyaz çizim: ahşap iskelede iki ıstakozcu fıçının üzerinde bir tuzağı onarıyor, üçüncüsü halat sarıyor. Arkada koy, tekne ve kıyı evleri.">
+          <figcaption>İskelede tuzak ve halat hazırlığı. Çizim: İkrime Sultan MACİT</figcaption>
+        </figure>
+        <div class="section-text">
+          <p>1605’te bugünkü Maine kıyısına gelen bir İngiliz seferinin kayıtlarında ıstakoz, tadından çok ne kadar kolay yakalandığıyla anılır. Bolluk, balıkçılıktan kâr edilebileceğinin işaretiydi.</p>
+          <p>1623’te Plymouth Kolonisi’ne yeni yerleşimciler gelir. Vali William Bradford, onlara sunabildikleri en iyi yemeğin ekmeksiz bir ıstakoz ya da bir parça balık, yanında da bir bardak kaynak suyu olduğunu yazar. Onun anlatımında ıstakoz bolluğun değil, yoksulluğun işaretidir.</p>
+          <p>Bu bolluk uzun sürdü. Herrick’in aktardığı 1740 tarihli bir Boston pazarı kaydında iri ıstakozların tanesi üç yarım peniye satılıyordu; Herrick bu bolluğun yüz yıldan fazla sürdüğünü yazar. Istakoz tartıyla değil, taneyle ve birkaç kuruşa satılırdı. Düşük değerinin nedeni tadı değil, her kıyıda kolayca bulunmasıydı.</p>
+          <p>Istakozculuk ayrı bir iş kolu olarak ancak 18. yüzyılın sonu ya da 19. yüzyılın başında Massachusetts’te, Cape Cod ve Boston çevresinde başladı. Elli yıl boyunca Boston ve New York’un ıstakozunu Cape Cod karşıladı. Sonra o kıyı tükendi: 1880’de orada yalnızca sekiz yaşlı balıkçı kalmıştı. Ticaret Maine’e ancak 1840 dolaylarında ulaştı. Cobb’a göre 1845’te Harpswell’de balıkçılar ıstakozu taneyle değil tartıyla satmayı istedi; kuyulu tekne kaptanları 100 pound için 1,12–1,25 dolar ödüyordu, yani pound’u bir sent kadardı.</p>
+          <p class="source">Kaynak: Maine Atlas; Bradford, <i>History of the Plymouth Settlement</i>; Herrick (1911), s. 170–171; Cobb (1899), s. 244.</p>
+        </div>
+      </div>
+
+      <!-- Etkileşim: Efsane mi, gerçek mi? -->
+      <div class="myth" data-answer="efsane">
+        <p class="myth-kicker">Efsane mi, gerçek mi?</p>
+        <p class="myth-claim">“Sömürge döneminde hizmetçiler ve mahkûmlar ıstakozdan o kadar bıkmıştı ki, haftada ikiden fazla ıstakoz verilmesini yasaklayan kurallar çıkarıldı.”</p>
+        <div class="myth-buttons">
+          <button type="button" data-guess="gercek">Gerçek</button>
+          <button type="button" data-guess="efsane">Efsane</button>
+        </div>
+        <div class="myth-result" hidden>
+          <p><strong class="myth-verdict"></strong> Tarihçiler böyle bir yasa, dilekçe ya da sözleşme maddesini arşivlerde bulamadı. Gıda tarihçisi Sandy Oliver’a göre aynı hikâye 1900’lerden önce somon için anlatılıyordu: hikâye, ürün azaldığında ortaya çıkıyor.</p>
+          <p class="source">Kaynak: Santos (2021), MIT Sea Grant; Oliver (2015), The Working Waterfront.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 KONSERVE VE RAYLAR ===== -->
+    <section id="konserve" class="section" data-era="konserve" data-period="1840–1900">
+      <p class="period">1840 – 1900</p>
+      <h2>Konserve ve Raylar</h2>
+      <div class="audio-player" data-audio="audio/03-konserve.mp3"></div>
+      <div class="illus-top">
+        <figure class="illus illus-etiket">
+          <img src="img/etiket-star-brand.webp" width="787" height="573" loading="lazy" alt="Konserve etiketi çizimi: krem kâğıt üzerinde kırmızı ıstakoz, iki yanda madalyalar, “Star Brand, Portland Packing Co., Portland, Me. U.S.A.” yazısı.">
+          <figcaption>Portland Packing Co. konserve etiketi. Çizim: İkrime Sultan MACİT</figcaption>
+        </figure>
+        <div class="section-text konserve-yazi">
+          <p class="kons-giris">ABD’de ilk ıstakoz konservesi 1842’de Maine’in Eastport kasabasında denendi; İskoçya’dan getirilen yöntemle 1843’te başarıldı. Konserve ıstakoz ucuzdu, uzun dayanıyordu ve kıyıdan çok uzaklara gidebiliyordu.</p>
+          <p class="kons-ara">Fabrikaların çoğunu Boston ve Portland firmaları kurdu; ıstakozun yanında sardalye, midye, sebze ve meyve de kutuluyorlardı.</p>
+          <ul class="kons-sayilar">
+            <li><b data-count="23">23</b><span>ıstakoz konserve fabrikası<small>Maine, 1880</small></span></li>
+            <li><b data-count="800">800</b><span>kadar işçi<small>Maine, 1880</small></span></li>
+            <li><b>2 → 8</b><span>sent, pound başına<small>Balıkçıya ödenen, 1889 → 1899</small></span></li>
+          </ul>
+          <div class="kons-bloklar">
+            <div>
+              <h3>Kutudaki ıstakoz küçüldü</h3>
+              <p>Konserve, ıstakozu bir hammaddeye çevirdi. Başlangıçta kutulara 3 ile 10 pound arası ıstakozlar giriyordu; zamanla ortalama ağırlık yarım pound’a, hatta altına indi. Oysa bir zamanlar balıkçılar 2 pound’un altındaki ıstakozu denize geri atardı. Cobb’a göre küçülmenin ana nedeni, büyük ıstakozlara taze pazarda ödenen yüksek fiyattı; fabrikalar bu fiyatla yarışamıyordu. Pazar ikiye ayrılmıştı: iri ve canlı ıstakoz şehre, küçükler kutuya.</p>
+            </div>
+            <div>
+              <h3>Ucuz ıstakozun sonu</h3>
+              <p>Yoğun avlanma ıstakozları küçülttü ve azalttı. Maine’in resmî kayıtlarına göre balıkçıya ödenen fiyat 1889’da pound başına 2 sentken 1899’da 8 sente çıktı. Cobb, son yıllardaki sıçramanın büyük kısmını 1895’te fabrikaların kapanmasına bağlar: ucuz ıstakozun alıcısı ortadan kalkmıştı.</p>
+              <p>Aynı yıllarda Maine kıyılarına gelen varlıklı yaz turistleri ıstakozu tatilde tanıdı ve şehirdeki sofralarında da istemeye başladı.</p>
+            </div>
+          </div>
+          <p class="source">Kaynak: Cobb (1899), s. 245–258; Page (2025); Maine Deniz Kaynakları Dairesi; Maine Atlas.</p>
+        </div>
+      </div>
+
+      <!-- Derinleşme: 1880 verisi + p5.js -->
+      <div class="viz">
+        <p class="viz-kicker">Yakından bak</p>
+        <h3>1880’de av nereye gitti?</h3>
+        <p>O yıl Maine’de 14,2 milyon pound ıstakoz avlandı; yaklaşık <strong>üçte ikisi</strong> konserve fabrikalarına gitti. 23 fabrikanın 10’u yalnızca ıstakoz işliyordu. 1,8 milyon kutu üretildi ve bunların yarısı yurt dışına satıldı.</p>
+        <div class="viz-canvas" id="catchSketch" aria-hidden="true"></div>
+        <div class="catch-legend needs-p5" id="catchLegend">
+          <p><strong>≈ ⅔</strong> konserve fabrikalarına</p>
+          <p><strong>≈ ⅓</strong> kalanı</p>
+        </div>
+        <div class="viz-controls needs-p5">
+          <button type="button" class="viz-btn" id="sortCatch">Avı ayır</button>
+          <span class="viz-key">Her nokta yaklaşık 100.000 pound</span>
+        </div>
+        <p class="source">Kaynak: Page, K. (2025), The Working Waterfront.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card"><p class="card-year">Canlı taşıma</p><h3>Kuyulu tekneler</h3><p>“Smack” denen teknelerin içinde deniz suyu dolu bölmeler vardı; ıstakozlar kuzeydoğudaki şehirlere canlı ulaşabiliyordu. Maine kıyısında 1880’de 58 smack çalışıyordu, 1898’de 76; bunların 17’si buharlı tekne ya da motorbottu. 1890’ların sonunda Portland gibi limanlardan demiryoluyla da yola çıkıyor, buzlu fıçılarda St. Louis’e kadar dayanıyorlardı.</p></article>
+        <article class="card"><p class="card-year">1879</p><h3>İlk kısıtlamalar</h3><p>Azalmanın suçu fabrikalara yüklendi ve onlara karşı bir kamuoyu oluştu; eyalet meclisine kısıtlama isteyen çok sayıda dilekçe gitti. 1879’da konserve sezonunu sınırlayan yasa çıktı, 1883’te 9 inçten küçük ıstakozun konserve edilmesi yasaklandı.</p></article>
+        <article class="card"><p class="card-year">1895’e doğru</p><h3>Fabrikalar kapanıyor</h3><p>Büyük ıstakozlar azaldı, küçükleri yakalayıp işlemek daha az kârlı oldu; buzla taşıma da canlı ıstakozun önünü açtı. 1895’e gelindiğinde ıstakoz konservesi fabrikaları kalmamıştı. Cobb’a göre son darbe, yakalanabilecek ıstakoza getirilen 10,5 inçlik alt boy sınırıydı.</p></article>
+      </div>
+      <p class="source">Kaynak: Page, K. (2025), The Working Waterfront; Cobb, J. N. (1899).</p>
+      <aside class="clipping">
+        <p class="viz-kicker">1911’de bir bilim insanının uyarısı</p>
+        <p>Biyolog Francis Herrick, her ıstakoz kıyısının aynı dört aşamadan geçtiğini yazdı:</p>
+        <ol>
+          <li><strong>Bolluk:</strong> Istakoz iri, bol ve ucuz; tuzak ve balıkçı az.</li>
+          <li><strong>Hızlı yayılma:</strong> Talep büyüdükçe her yıl daha çok ıstakoz çıkarılıyor; boylar ve fiyatlar orta düzeyde.</li>
+          <li><strong>Gizli düşüş:</strong> Av dalgalanıyor; yeni alanlar açılıyor, tuzaklar ve balıkçılar çoğalıyor, ıstakozlar küçülüyor; fiyatlar durmadan artıyor.</li>
+          <li><strong>Genel azalma:</strong> Fiyat dışında her şey azalıyor.</li>
+        </ol>
+        <p>Rakamlar da bunu gösteriyordu. Massachusetts’te 1890’da 373 balıkçı yaklaşık 1,6 milyon ıstakoz çıkarmıştı; on beş yıl sonra 287 balıkçı bunun dörtte birini çıkarabildi, tuzak başına av 82’den 31’e indi. ABD’nin toplam ıstakoz avı 1892’de 23,7 milyon pound’du; 1905’te 11,9 milyon pound’a düştü. Av yarıya inmişti ama değeri 1,06 milyon dolardan 1,36 milyon dolara çıkmıştı.</p>
+        <p class="source">Kaynak: Herrick (1911), s. 171.</p>
+      </aside>
+    </section>
+
+    <!-- ===== 04 LÜKSÜN SAHNESİ ===== -->
+    <section id="luks" class="section" data-era="luks" data-period="1899–1919">
+      <p class="period">1899 – 1919</p>
+      <h2>Lüksün Sahnesi</h2>
+      <div class="audio-player" data-audio="audio/04-luks.mp3"></div>
+      <div class="two-col">
+        <div class="section-text">
+          <p>1899’da New York’ta, Broadway üzerinde Rector’s açıldı. Mermer çeşmeli, avizeli, kadife perdeli bu tür gece restoranlarına “lobster palace” (ıstakoz sarayı) deniyordu. Müşteriler şampanya içip menünün en pahalı yemeğini, tercihen ıstakozu ısmarlıyordu.</p>
+          <p>Rector’s’ın 1900 tarihli bir akşam menüsünde 16 farklı ıstakoz yemeği vardı. İçki satışı bu restoranların gelirinin üçte ikisine kadar çıkıyordu. 1919’da ulusal içki yasağı gelince ayakta kalamadılar; 1923’te çoğu kapanmıştı.</p>
+          <p>Bu restoranlarda satılan yalnızca ıstakoz değildi: mermer, avize, şampanya ve gece hayatının kendisiydi. Istakoz, o sahnenin en pahalı ve en göz önündeki tabağı olarak lüksün simgesine dönüştü.</p>
+          <p>Fiyat zincirinin her halkası da ıstakozu pahalılaştırıyordu. Herrick 1903’te New Hampshire’ın Tilton kasabasında pound’u 25 sentten satılan, 3,6 pound’luk bir ıstakozu tarttı: 90 sent ödenmişti. Kıskaç ve kuyruktaki temiz et ağırlığın yalnızca %27’siydi; yani temiz etin pound’u 90 sente geliyordu. Herrick yazdığı sırada perakende fiyatın pound başına 30–35 sente çıktığını not eder.</p>
+          <p class="source">Kaynak: Whitaker (2008); Gibbons (2011), American Heritage; Herrick (1911), s. 169–170.</p>
+        </div>
+        <!-- Karşılaştırma kartı: aynı yıl, iki fiyat -->
+        <div class="price-compare">
+          <p class="pc-year">1900’lerin başı</p>
+          <div class="pc-row">
+            <div class="pc-item">
+              <p class="pc-num"><span data-count="7">7</span>¢</p>
+              <p class="pc-label">Maine’de balıkçının bir pound ıstakoz için aldığı fiyat (1900)</p>
+            </div>
+            <div class="pc-item pc-accent">
+              <p class="pc-num">$1</p>
+              <p class="pc-label">Lokantada tek bir ızgara ıstakoz için ödenebilen para (60 sentten 1 dolara, bazen daha çok)</p>
+            </div>
+          </div>
+          <p class="source">Kaynak: Maine Deniz Kaynakları Dairesi; Herrick (1911), s. 361.</p>
+        </div>
+      </div>
+
+      <div class="viz needs-p5">
+        <p class="viz-kicker">Yakından bak</p>
+        <h3>Bir tabağın parası iskelede kaç pound ediyordu?</h3>
+        <div class="viz-canvas" id="coinSketch" aria-hidden="true"></div>
+        <div class="viz-controls">
+          <button type="button" class="viz-btn" data-plate="60" aria-pressed="false">Tabak 60 sent</button>
+          <button type="button" class="viz-btn" data-plate="100" aria-pressed="true">Tabak 1 dolar</button>
+          <span class="viz-key">Her dilim = balıkçıya ödenen 7 sent = 1 pound ıstakoz</span>
+        </div>
+        <p>İki fiyat aynı ölçekte: üstte 1900’de balıkçıya bir pound ıstakoz için ödenen 7 sent, altta lokantada tek bir ızgara ıstakoz tabağı. Alttaki çubuk 7 sentlik dilimlere bölününce bir tabağın parası iskelede yaklaşık <strong id="plateLbs">14 pound</strong> ıstakoza denk geliyor. Bu bir kâr hesabı değil: lokanta fiyatına taşıma, emek ve mekân da giriyor.</p>
+        <p class="source">Kaynak: Herrick (1911), s. 361.</p>
+      </div>
+    </section>
+
+    <!-- ===== 05 İNİŞ ÇIKIŞLAR (FİYAT GRAFİĞİ) ===== -->
+    <section id="inis-cikis" class="section" data-era="inis-cikis" data-period="1920–bugün">
+      <p class="period">1920 – bugün</p>
+      <h2>İniş Çıkışlar</h2>
+      <div class="audio-player" data-audio="audio/05-inis-cikis.mp3"></div>
+      <p class="section-intro">Istakoz gerçekten “pahalandı” mı? Aşağıdaki grafik, Maine’de balıkçının bir pound ıstakoz için aldığı fiyatı gösteriyor. Düğmeye basarak fiyatları bugünün parasına çevirin.</p>
+
+      <!-- Etkileşim: fiyat grafiği (js/main.js çiziyor) -->
+      <div class="chart-card">
+        <div class="chart-toggle" role="group" aria-label="Fiyat gösterimi">
+          <button type="button" class="active" data-mode="nominal" aria-pressed="true">O yılın parasıyla</button>
+          <button type="button" data-mode="real" aria-pressed="false">Bugünün parasıyla (2024 $)</button>
+        </div>
+        <p class="chart-title" id="chartTitle"></p>
+        <div class="chart-with-tag">
+          <div id="priceChart" class="chart" role="img" aria-labelledby="chartTitle"></div>
+          <!-- 3D kıskaç ve tuttuğu fiyat etiketi -->
+          <div class="lobster-view tag-view" id="tagView" aria-hidden="true">
+            <svg class="tag-string"><path></path></svg>
+            <div class="price-tag" id="priceTag">
+              <span class="tag-year" id="tagYear"></span>
+              <strong id="tagPrice"></strong>
+              <span>1 pound · <span id="tagKind"></span></span>
+            </div>
+          </div>
+        </div>
+        <!-- Yıl gezgini: kaydırıcı, oklar veya grafiğin üzerinde gezinme -->
+        <div class="scrubber">
+          <div class="scrub-readout" aria-hidden="true">
+            <p class="scrub-year" id="scrubYear"></p>
+            <p class="scrub-item" data-for="nominal"><span>O yılın parasıyla</span><strong id="scrubNominal"></strong></p>
+            <p class="scrub-item" data-for="real"><span>Bugünün parasıyla</span><strong id="scrubReal"></strong></p>
+          </div>
+          <div class="scrub-controls">
+            <button type="button" class="play-btn" id="playBtn">▶ Yılları oynat</button>
+            <input type="range" id="yearRange" min="0" step="1" value="0" aria-label="Grafikte yıl seç">
+          </div>
+        </div>
+        <p class="chart-note" id="chartNote"></p>
+        <!-- Grafiğin ekran okuyucular için tablo hâli (js/main.js dolduruyor) -->
+        <div class="sr-only">
+          <table>
+            <caption>Maine’de balıkçının bir pound ıstakoz için aldığı fiyat</caption>
+            <thead><tr><th scope="col">Yıl</th><th scope="col">O yılın parasıyla</th><th scope="col">Bugünün parasıyla (2024 $)</th></tr></thead>
+            <tbody id="chartTableBody"></tbody>
+          </table>
+        </div>
+        <p class="source">Kaynak: Maine Deniz Kaynakları Dairesi, tarihsel av tablosu (1880–2021); 2024: Island Institute. Enflasyon: Minneapolis Fed TÜFE serisi (1913 öncesi tahmin).</p>
+      </div>
+
+      <!-- Derinleşme: alım gücü + p5.js -->
+      <div class="viz needs-p5">
+        <p class="viz-kicker">Yakından bak</p>
+        <h3>Bugünün 10 dolarıyla iskeleden kaç pound?</h3>
+        <p class="basket-readout" aria-live="polite"><span id="basketYear"></span> fiyatıyla <strong id="basketAmount"></strong> pound</p>
+        <div class="viz-canvas" id="basketSketch" aria-hidden="true"></div>
+        <div class="viz-controls">
+          <button type="button" class="viz-btn" data-basket="1880">1880</button>
+          <button type="button" class="viz-btn" data-basket="1939">1939</button>
+          <button type="button" class="viz-btn" data-basket="1970">1970</button>
+          <button type="button" class="viz-btn" data-basket="2012">2012</button>
+          <button type="button" class="viz-btn" data-basket="2024">2024</button>
+          <input type="range" class="viz-range" id="basketRange" min="0" step="1" value="0" aria-label="Alım gücü için yıl seç">
+        </div>
+        <p class="source">Hesap: 10 $ ÷ o yılın iskele fiyatı (2024 dolarıyla). Veri yukarıdaki grafikle aynı. Bu, restoran ya da market fiyatı değildir.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card"><p class="card-year">1930’lar</p><h3>Buhran</h3><p>Büyük Buhran’la lüks pazar çöktü; balıkçı fiyatı 1929’da 30 sentten 1933’te 17 sente düştü.</p></article>
+        <article class="card"><p class="card-year">1943</p><h3>Savaş</h3><p>Balıkçı sayısı azaldı; tuzak çıtası ve şamandıra ipi kıtlaştı. Yine de Maine’in avı en az üç yılın en yükseğine çıktı, fiyat 1941’e göre %80 arttı. Resmî bülten karşılaştırmayı kendisi yapıyor: sömürge döneminde tanesi bir peniye satılan ıstakoz, 1943’te balıkçıya boyuna göre tanesi 25–80 sent kazandırıyordu.</p></article>
+        <article class="card"><p class="card-year">2012</p><h3>Rekor av</h3><p>Rekor av fiyatı düşürdü: bugünün parasıyla Buhran yıllarının seviyesine indi. Restoranlarda ise ıstakoz lüks olmaya devam etti.</p></article>
+      </div>
+
+      <aside class="clipping">
+        <p class="viz-kicker">2012: iskelede ucuz, tabakta pek değil</p>
+        <p>Ağustos 2012’de <i>Bangor Daily News</i>’te yayımlanan bir görüş yazısına göre toptan fiyat çökmüş, balık dükkânlarında canlı ıstakoz belirgin biçimde ucuzlamıştı; kıyıdaki restoranlarda ise fiyatlar yalnızca biraz inmişti. Yazıda Stonington’daki bir restoranın ıstakoz için güncel fiyatı 20,99 $ olarak geçiyor (porsiyon ağırlığı belirtilmiyor).</p>
+        <p>Yazının öne sürdüğü nedenler:</p>
+        <ul>
+          <li>Küçük yerde rekabet az.</li>
+          <li>Restoranın yeri sınırlı; indirim satışı pek artırmaz.</li>
+          <li>Maliyet artınca zam yapılıyor, maliyet düşünce fark kâra kalıyor.</li>
+        </ul>
+        <p class="source">Kaynak: Bangor Daily News, 23 Ağustos 2012 (görüş yazısı; tek bir yörenin gözlemi).</p>
+      </aside>
+
+      <div class="myth" data-answer="efsane">
+        <p class="myth-kicker">Efsane mi, gerçek mi?</p>
+        <p class="myth-claim">“İkinci Dünya Savaşı’nda ıstakoz o kadar ucuzladı ki konserve ıstakoz askerlere gönderildi.”</p>
+        <div class="myth-buttons">
+          <button type="button" data-guess="gercek">Gerçek</button>
+          <button type="button" data-guess="efsane">Efsane</button>
+        </div>
+        <div class="myth-result" hidden>
+          <p><strong class="myth-verdict"></strong> Bu iddiayı destekleyen bir birincil kaynak bulamadık. 1943 tarihli resmî bir basın bülteni ise tersini söylüyor: Maine’de ıstakozun fiyatı 1941’den 1943’e %80 arttı.</p>
+          <p class="source">Kaynak: ABD İçişleri Bakanlığı, Balıkçılık Koordinatörlüğü, 24 Eylül 1943.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 DEĞERİ NE BELİRLER? ===== -->
+    <section id="deger" class="section" data-era="deger" data-period="Bugün">
+      <p class="period">Bugün</p>
+      <h2>Değeri Ne Belirler?</h2>
+      <div class="audio-player" data-audio="audio/06-deger.mp3"></div>
+      <p class="section-intro">Istakozun değerini konuşurken aslında üç ayrı şeyden söz ediyoruz:</p>
+      <div class="cards">
+        <article class="card"><h3>Balıkçı fiyatı</h3><p>İskelede ödenen fiyat. Bugünün parasıyla 1920’lerden beri pound başına 3,4–7,8 $ arasında dalgalanıyor.</p></article>
+        <article class="card"><h3>Tüketici fiyatı</h3><p>Restoranda ödenen fiyat. 1900’lerin başında bile tabaktaki ıstakoz, balıkçı fiyatının çok üzerindeydi.</p></article>
+        <article class="card"><h3>Kültürel algı</h3><p>Lüks mü, sıradan mı? Menüler, etiketler ve reklamlarla şekillenen anlam. 1900’de Rector’s menüsündeki 16 ıstakoz yemeği, ıstakozun artık bir gösteri tabağı olduğunu söylüyordu.</p></article>
+      </div>
+
+      <!-- Etkileşim: sürükle-karşılaştır -->
+      <div class="compare" id="compare">
+        <div class="compare-pane compare-before">
+          <img src="img/etiket-red-jacket.webp" width="729" height="610" loading="lazy" alt="Konserve etiketi çizimi: “Red Jacket Brand, Deep Sea Lobster”, kırmızı ıstakoz, madalyalar ve süslü çerçeve.">
+          <span class="compare-tag">Konserve etiketi, 1891</span>
+        </div>
+        <div class="compare-pane compare-after" id="compareAfter">
+          <img src="img/luks-tabak.webp" width="1029" height="941" loading="lazy" alt="Bugünün restoran sunumu: koyu taş tabakta havyar ve yeşilliklerle süslenmiş kırmızı ıstakoz.">
+          <span class="compare-tag">Restoran tabağı, bugün</span>
+        </div>
+        <div class="compare-handle" id="compareHandle" aria-hidden="true"></div>
+        <input type="range" class="compare-range" id="compareRange" min="0" max="100" value="50" aria-label="Eski ve yeni görseli karşılaştır">
+      </div>
+      <p class="compare-caption">Çizgiyi sürükleyin: ucuz konserve ıstakozun etiketi bile madalyalar ve süslü çerçevelerle “prestij” dili kullanıyordu. <span class="caption-source">Etiket: Burnham &amp; Morrill, 1891, Maine Memory Network. Çizimler: İkrime Sultan MACİT.</span></p>
+      <aside class="clipping">
+        <p class="viz-kicker">Sonuç: ıstakoz neden lükse dönüştü?</p>
+        <p>Kaynaklar tek bir nedene değil, birbirini besleyen bir zincire işaret ediyor:</p>
+        <ol>
+          <li><strong>Taşıma ıstakozu kıyıdan kopardı.</strong> Kuyulu tekneler, sonra buz ve demiryolu, canlı ıstakozu şehir pazarlarına taşıdı. Bolluğun yerel olduğu yerde değer de yereldi (Cobb 1899; Page 2025).</li>
+          <li><strong>Konserve ve aşırı av arzı azalttı.</strong> Boylar küçüldü, kıyılar birer birer tükendi; Cape Cod 1880’de bitmişti (Herrick 1911).</li>
+          <li><strong>Azalan arz, artan fiyat.</strong> ABD avı 1892–1905 arasında yarıya indi ama değeri arttı; Maine’de balıkçı fiyatı on yılda dört katına çıktı (Herrick 1911; Maine DMR).</li>
+          <li><strong>Yasalar ucuz pazarı kapattı.</strong> Sezon ve boy sınırları 1895’te son konserve fabrikasını kapattı; ıstakoz artık canlı ve taze satılan bir ürün oldu (Cobb 1899).</li>
+          <li><strong>Şehir sahnesi anlamı değiştirdi.</strong> Pahalı hâle gelen ıstakoz, “lobster palace”larda şampanya ve gece hayatıyla aynı tabağa kondu; fiyat bir statü işaretine dönüştü (Whitaker 2008; Gibbons 2011).</li>
+        </ol>
+        <p>Belirsizlikler de var. 1880’den önceki av rakamları yok; Cobb da eski dönem için balıkçıların hafızasına dayandığını yazıyor. Sömürge dönemine ait “hizmetçi yasası” gibi popüler hikâyelerin arşivde karşılığı bulunamadı. Bugünkü reklam ve sosyal medya görüntülerini bu sitede ayrıca incelemedik: değer zinciri için kanıtımız menüler, fiyatlar ve etiketlerle sınırlı.</p>
+        <p class="source">Kaynak: Bu sayfada adı geçen kaynakların özeti.</p>
+      </aside>
+
+      <!-- Derinleşme: renk kimyası + p5.js -->
+      <div class="viz">
+        <p class="viz-kicker">Yakından bak</p>
+        <h3>Sofradaki kırmızı nereden geliyor?</h3>
+        <p>Kabukta <strong>astaksantin</strong> adlı kırmızı-turuncu bir pigment var. Canlı hayvanda <strong>krustasiyanin</strong> adlı protein bu pigmente bağlanıp onu düzleştiriyor; pigment bu yüzden mavi görünüyor. Pişirme ısısı proteinin yapısını bozuyor, pigment serbest kalıyor ve kabuk kızarıyor.</p>
+        <!-- Kaydırıcı hem 3D ıstakozu (js/lobster3d.js) hem şematik çizimi yönetir -->
+        <div class="heat-stage">
+          <div class="lobster3d" id="lobster3d" tabindex="0" role="img" aria-label="Isıtıldıkça kızaran üç boyutlu ıstakoz modeli. Sol ve sağ ok tuşlarıyla döndürülür."></div>
+          <div class="viz-canvas needs-p5" id="colourSketch" aria-hidden="true"></div>
+          <div class="viz-controls">
+            <label for="heatRange">Isıyı artır</label>
+            <input type="range" class="viz-range" id="heatRange" min="0" max="100" value="0">
+          </div>
+          <p class="heat-state" id="heatState" aria-live="polite"></p>
+        </div>
+        <p class="viz-key">Kaydırıcıyı sürükleyin; ıstakozu döndürmek için üzerinde sağa sola sürükleyin. Çizimde: açık renkli yaylar protein, renk değiştiren zincir pigment.</p>
+        <p class="source">3D model ve çizim temsilidir, ölçekli değildir. Kaynak: Wong, K. (2002), Scientific American.</p>
+      </div>
+    </section>
+
+    <!-- ===== 07 KAYNAKLAR VE SÜREÇ ===== -->
+    <section id="kaynaklar" class="section" data-era="kaynaklar" data-period="Kaynaklar">
+      <h2>Kaynaklar ve Süreç</h2>
+      <div class="source-groups">
+        <div>
+          <h3>Kitap, rapor ve resmî belgeler</h3>
+      <ul class="sources">
+        <li>Bradford, W. (1909). <i>Bradford’s History of the Plymouth Settlement, 1608–1650</i> (H. Paget, Haz.). Özgün metin yaklaşık 1650. <a href="https://www.gutenberg.org/ebooks/69871">Project Gutenberg</a></li>
+        <li>Cobb, J. N. (1899). The lobster fishery of Maine. <i>Bulletin of the U.S. Fish Commission, 19</i>. <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/fb19.18.pdf">NOAA (PDF)</a></li>
+        <li>Herrick, F. H. (1911). Natural history of the American lobster. <i>Bulletin of the Bureau of Fisheries, 29</i>. <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/fb29.6.pdf">NOAA (PDF)</a></li>
+        <li>Maine Department of Marine Resources. (2022). <i>Historical Maine Lobster Landings</i>. <a href="https://www.maine.gov/dmr/sites/maine.gov.dmr/files/docs/lobster.table.pdf">maine.gov (PDF)</a></li>
+        <li>U.S. Office of the Coordinator of Fisheries. (1943, 24 Eylül). Basın bülteni. <a href="https://www.fws.gov/sites/default/files/documents/historic-news-releases/1943/19430924.PDF">fws.gov (PDF)</a></li>
+      </ul>
+        </div>
+        <div>
+          <h3>Web siteleri ve yazılar</h3>
+      <ul class="sources">
+        <li>Bangor Daily News. (2012, 23 Ağustos). The price of lobster and the mystery of the market price [Görüş yazısı]. <a href="https://www.bangordailynews.com/2012/08/23/news/the-price-of-lobster-and-the-mystery-of-the-market-price/">bangordailynews.com</a></li>
+        <li>Centre for Food Safety, Hong Kong. (2008, Ağustos). Paralytic shellfish poisoning toxins and American lobster tomalley. <a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_25_03.html">cfs.gov.hk</a></li>
+        <li>Federal Reserve Bank of Minneapolis. <i>Consumer Price Index, 1800–</i>. <a href="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1800-">minneapolisfed.org</a></li>
+        <li>Gibbons, A. D. (2011). Eating history. <a href="https://www.americanheritage.com/eating-history">American Heritage</a></li>
+        <li>Island Institute. (2025). Lobster landings dip, but price was up. <a href="https://www.islandinstitute.org/working-waterfront/lobster-landings-dip-but-price-was-up/">The Working Waterfront</a></li>
+        <li>Maine Memory Network. Burnham &amp; Morrill “Red Jacket” ıstakoz etiketi, 1891. Maine State Archives. <a href="https://www.mainememory.net/artifact/6094">mainememory.net</a></li>
+        <li>Maine Secretary of State. Lobster Industry. <a href="https://www.maine.gov/sos/maineatlas/explore-the-atlas/lobster-industry">Maine Atlas</a></li>
+        <li>Oliver, S. (2015). What you hear about lobsters, and what’s true. <a href="https://www.islandinstitute.org/working-waterfront/what-you-hear-about-lobsters-and-whats-true/">The Working Waterfront</a></li>
+        <li>Page, K. (2025). A fishery transformed by canning. <a href="https://www.islandinstitute.org/working-waterfront/a-fishery-transformed-by-canning/">The Working Waterfront</a></li>
+        <li>Santos, M. (2021). <i>Lobster Lore</i>. <a href="https://seagrant.mit.edu/lobster-lore/">MIT Sea Grant</a></li>
+        <li>University of Maine Lobster Institute. Educational resources. <a href="https://umaine.edu/lobsterinstitute/educational-resources/">umaine.edu</a></li>
+        <li>Whitaker, J. (2008). Cabarets and lobster palaces. <a href="https://restaurant-ingthroughhistory.com/2008/08/05/cabarets-and-lobster-palaces/">Restaurant-ing through history</a></li>
+        <li>Wong, K. (2002). Lobster shell color shift explained. <a href="https://www.scientificamerican.com/article/lobster-shell-color-shift/">Scientific American</a></li>
+      </ul>
+        </div>
+      </div>
+      <p class="credits">İllüstrasyonlar: İkrime Sultan MACİT · Web tasarımı ve kodlama: Alp Eren ALÇIN · Araştırma ve metin: ikisi birlikte. Seslendirme: ElevenLabs yapay zekâ sesleri (Eleven v4), dönem ses efektleri yazılımla uygulandı. Araştırmada, metin taslaklarında, sayfa düzeninde, kodlamada, ses işlemede ve seslendirmede yapay zekâ desteği alınmıştır (Yapay Zekâ Kullanım Beyanı’nda ayrıntılı).</p>
+      <p class="credits">Görsel İletişimde Yemek, Kimlik ve Kültür · Dr. Hande Aral Uluk · İstanbul Medipol Üniversitesi · 2026–2027 Güz</p>
+    </section>
+
+  </main>
+
+  <!-- Dönem yolculuğu: köşedeki ıstakoz her dönemin görsel diline bürünür -->
+  <aside class="journey" id="journey" aria-label="Aynı ıstakoz, farklı dönemler">
+    <button type="button" class="journey-close" id="journeyClose" aria-label="Köşedeki ıstakozu kapat">×</button>
+    <div class="journey-view" id="journeyView" aria-hidden="true"></div>
+    <p id="journeyLabel"></p>
+  </aside>
+
+  <!-- Sıradaki bölüme geçiş düğmesi -->
+  <a class="next-chapter" id="nextChapter" href="#bolluk"><span class="nc-text"></span><span class="nc-arrow" aria-hidden="true">↓</span></a>
+
+  <!-- Etkileşimler: grafik, efsane kartları, karşılaştırma, ses, zaman çizelgesi -->
+  <script src="js/main.js"></script>
+  <!-- 3D ıstakoz: tanı, fiyat etiketi, kızarma, dönem yolculuğu -->
+  <script src="js/lobster3d.js"></script>
+  <!-- p5.js sahneleri (kütüphane internetten gelir; gelmezse sayfa çizimsiz çalışır) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+  <script src="js/sketches.js"></script>
+</body>
+</html>
